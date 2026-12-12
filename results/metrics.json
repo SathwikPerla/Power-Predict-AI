@@ -1,0 +1,446 @@
+{
+  "events": [
+    {
+      "vehicle": 0,
+      "hours": 43800,
+      "charging_voltage": 240,
+      "battery_replacements": 2,
+      "sudden_drops": 6,
+      "largest_drop": 4.95,
+      "cycle_counter_resets": 2,
+      "driving_share": 0.179,
+      "charge_events": 1303,
+      "final_soh": 97.33
+    },
+    {
+      "vehicle": 1,
+      "hours": 43800,
+      "charging_voltage": 400,
+      "battery_replacements": 1,
+      "sudden_drops": 5,
+      "largest_drop": 4.84,
+      "cycle_counter_resets": 1,
+      "driving_share": 0.232,
+      "charge_events": 855,
+      "final_soh": 86.91
+    },
+    {
+      "vehicle": 2,
+      "hours": 43800,
+      "charging_voltage": 240,
+      "battery_replacements": 1,
+      "sudden_drops": 6,
+      "largest_drop": 4.77,
+      "cycle_counter_resets": 3,
+      "driving_share": 0.155,
+      "charge_events": 1356,
+      "final_soh": 91.19
+    },
+    {
+      "vehicle": 3,
+      "hours": 43800,
+      "charging_voltage": 400,
+      "battery_replacements": 1,
+      "sudden_drops": 2,
+      "largest_drop": 4.68,
+      "cycle_counter_resets": 4,
+      "driving_share": 0.417,
+      "charge_events": 534,
+      "final_soh": 90.12
+    }
+  ],
+  "level_models": [
+    {
+      "index": 0,
+      "model": "Linear regression",
+      "scheme": "random",
+      "mae": 2.0467210137,
+      "rmse": 2.476164437,
+      "r2": 0.6259368397
+    },
+    {
+      "index": 1,
+      "model": "Linear regression",
+      "scheme": "chronological",
+      "mae": 1.986868548,
+      "rmse": 2.398508693,
+      "r2": 0.5902590605
+    },
+    {
+      "index": 2,
+      "model": "Linear regression",
+      "scheme": "leave_one_vehicle",
+      "mae": 2.2449190537,
+      "rmse": 2.6810458054,
+      "r2": 0.5637773822
+    },
+    {
+      "index": 3,
+      "model": "Ridge (alpha=0.1)",
+      "scheme": "random",
+      "mae": 2.0467213361,
+      "rmse": 2.4761644198,
+      "r2": 0.6259368449
+    },
+    {
+      "index": 4,
+      "model": "Ridge (alpha=0.1)",
+      "scheme": "chronological",
+      "mae": 1.9868706686,
+      "rmse": 2.3985097749,
+      "r2": 0.5902586908
+    },
+    {
+      "index": 5,
+      "model": "Ridge (alpha=0.1)",
+      "scheme": "leave_one_vehicle",
+      "mae": 2.2449189535,
+      "rmse": 2.6810455978,
+      "r2": 0.5637774498
+    },
+    {
+      "index": 6,
+      "model": "Lasso (alpha=0.1)",
+      "scheme": "random",
+      "mae": 2.0827916895,
+      "rmse": 2.4910237997,
+      "r2": 0.6214338933
+    },
+    {
+      "index": 7,
+      "model": "Lasso (alpha=0.1)",
+      "scheme": "chronological",
+      "mae": 2.0924594796,
+      "rmse": 2.4193137901,
+      "r2": 0.5831198974
+    },
+    {
+      "index": 8,
+      "model": "Lasso (alpha=0.1)",
+      "scheme": "leave_one_vehicle",
+      "mae": 2.2709378188,
+      "rmse": 2.7008513973,
+      "r2": 0.5573085939
+    },
+    {
+      "index": 9,
+      "model": "Polynomial (degree 3)",
+      "scheme": "random",
+      "mae": 1.7691331084,
+      "rmse": 2.2010680352,
+      "r2": 0.7044350655
+    },
+    {
+      "index": 10,
+      "model": "Polynomial (degree 3)",
+      "scheme": "chronological",
+      "mae": 2.5987752177,
+      "rmse": 3.2412322816,
+      "r2": 0.251749395
+    },
+    {
+      "index": 11,
+      "model": "Polynomial (degree 3)",
+      "scheme": "leave_one_vehicle",
+      "mae": 8.3760009189,
+      "rmse": 12.4880822994,
+      "r2": -8.4643592317
+    },
+    {
+      "index": 12,
+      "model": "KNN (k=5)",
+      "scheme": "random",
+      "mae": 1.033985921,
+      "rmse": 1.6490541318,
+      "r2": 0.8340964042
+    },
+    {
+      "index": 13,
+      "model": "KNN (k=5)",
+      "scheme": "chronological",
+      "mae": 3.0414697904,
+      "rmse": 3.8040768171,
+      "r2": -0.0306834955
+    },
+    {
+      "index": 14,
+      "model": "KNN (k=5)",
+      "scheme": "leave_one_vehicle",
+      "mae": 3.7393622454,
+      "rmse": 4.3663853164,
+      "r2": -0.1570278895
+    },
+    {
+      "index": 15,
+      "model": "Decision tree (tuned)",
+      "scheme": "random",
+      "mae": 0.0291181211,
+      "rmse": 0.3202389978,
+      "r2": 0.9937434573
+    },
+    {
+      "index": 16,
+      "model": "Decision tree (tuned)",
+      "scheme": "chronological",
+      "mae": 3.2181356211,
+      "rmse": 4.1302609156,
+      "r2": -0.2150152825
+    },
+    {
+      "index": 17,
+      "model": "Decision tree (tuned)",
+      "scheme": "leave_one_vehicle",
+      "mae": 3.6881353548,
+      "rmse": 4.3324752077,
+      "r2": -0.1391263137
+    },
+    {
+      "index": 18,
+      "model": "Random forest",
+      "scheme": "random",
+      "mae": 0.0351235723,
+      "rmse": 0.2440048934,
+      "r2": 0.9963676888
+    },
+    {
+      "index": 19,
+      "model": "Random forest",
+      "scheme": "chronological",
+      "mae": 2.9703381525,
+      "rmse": 3.853489167,
+      "r2": -0.0576331388
+    },
+    {
+      "index": 20,
+      "model": "Random forest",
+      "scheme": "leave_one_vehicle",
+      "mae": 3.6416645857,
+      "rmse": 4.2767578068,
+      "r2": -0.1100154545
+    }
+  ],
+  "level_models_no_proxy": [
+    {
+      "index": 0,
+      "model": "Linear regression",
+      "scheme": "leave_one_vehicle",
+      "mae": 2.8797378338,
+      "rmse": 3.5474564213,
+      "r2": 0.2362805521
+    },
+    {
+      "index": 1,
+      "model": "Random forest",
+      "scheme": "leave_one_vehicle",
+      "mae": 3.9973979847,
+      "rmse": 4.6943861,
+      "r2": -0.3373876987
+    }
+  ],
+  "leakage_probe": [
+    {
+      "index": 0,
+      "model": "Random forest on hour + vehicle only",
+      "mae": 0.0010043193,
+      "rmse": 0.048512379,
+      "r2": 0.9998564209
+    }
+  ],
+  "wear_multipliers": [
+    {
+      "index": "Driving (motor running)",
+      "multiplier": 2.0012318756
+    },
+    {
+      "index": "Charge event at 240 V (home)",
+      "multiplier": 1.4678499565
+    },
+    {
+      "index": "Charge event at 400 V (fast)",
+      "multiplier": 3.0574951382
+    },
+    {
+      "index": "Battery temperature, per +10 \u00b0C",
+      "multiplier": 0.9995266526
+    },
+    {
+      "index": "State of charge, per +10 %",
+      "multiplier": 0.9999428674
+    }
+  ],
+  "wear_model_eval": [
+    {
+      "vehicle": 0,
+      "true_wear_per_30d": 0.209,
+      "cold_constant_mape": 3.9369491589,
+      "cold_usage_mape": 5.781322601,
+      "calibrated_constant_mape": 0.1791901261,
+      "calibrated_usage_mape": 0.1213045572,
+      "hourly_r2_calibrated_usage": 0.9878317611
+    },
+    {
+      "vehicle": 1,
+      "true_wear_per_30d": 0.225,
+      "cold_constant_mape": 5.8218535011,
+      "cold_usage_mape": 4.7604028771,
+      "calibrated_constant_mape": 0.4511649227,
+      "calibrated_usage_mape": 0.1032918022,
+      "hourly_r2_calibrated_usage": 0.9967409331
+    },
+    {
+      "vehicle": 2,
+      "true_wear_per_30d": 0.163,
+      "cold_constant_mape": 42.5582768135,
+      "cold_usage_mape": 26.5585840098,
+      "calibrated_constant_mape": 0.1333112393,
+      "calibrated_usage_mape": 0.102181004,
+      "hourly_r2_calibrated_usage": 0.9887064838
+    },
+    {
+      "vehicle": 3,
+      "true_wear_per_30d": 0.264,
+      "cold_constant_mape": 24.4776147985,
+      "cold_usage_mape": 10.5165005658,
+      "calibrated_constant_mape": 0.5331701947,
+      "calibrated_usage_mape": 0.1499126787,
+      "hourly_r2_calibrated_usage": 0.9953131492
+    }
+  ],
+  "tracker_accuracy": [
+    {
+      "index": 0,
+      "measure_every_days": 30,
+      "method": "persistence",
+      "mae_all_hours": 0.2070088997,
+      "mae_gradual_hours": 0.1057188406,
+      "share_hours_after_drop": 0.0286015982
+    },
+    {
+      "index": 1,
+      "measure_every_days": 30,
+      "method": "constant_rate",
+      "mae_all_hours": 0.1011343711,
+      "mae_gradual_hours": 0.0009573743,
+      "share_hours_after_drop": 0.0286015982
+    },
+    {
+      "index": 2,
+      "measure_every_days": 30,
+      "method": "usage_model",
+      "mae_all_hours": 0.1005337214,
+      "mae_gradual_hours": 0.0003430575,
+      "share_hours_after_drop": 0.0286015982
+    },
+    {
+      "index": 3,
+      "measure_every_days": 90,
+      "method": "persistence",
+      "mae_all_hours": 0.5838173949,
+      "mae_gradual_hours": 0.308052296,
+      "share_hours_after_drop": 0.0797203196
+    },
+    {
+      "index": 4,
+      "measure_every_days": 90,
+      "method": "constant_rate",
+      "mae_all_hours": 0.2707942589,
+      "mae_gradual_hours": 0.0050807313,
+      "share_hours_after_drop": 0.0797203196
+    },
+    {
+      "index": 5,
+      "measure_every_days": 90,
+      "method": "usage_model",
+      "mae_all_hours": 0.2693863892,
+      "mae_gradual_hours": 0.0030711842,
+      "share_hours_after_drop": 0.0797203196
+    },
+    {
+      "index": 6,
+      "measure_every_days": 180,
+      "method": "persistence",
+      "mae_all_hours": 1.2052548275,
+      "mae_gradual_hours": 0.5881583514,
+      "share_hours_after_drop": 0.1692465753
+    },
+    {
+      "index": 7,
+      "measure_every_days": 180,
+      "method": "constant_rate",
+      "mae_all_hours": 0.5981687733,
+      "mae_gradual_hours": 0.0203177453,
+      "share_hours_after_drop": 0.1692465753
+    },
+    {
+      "index": 8,
+      "measure_every_days": 180,
+      "method": "usage_model",
+      "mae_all_hours": 0.5929603799,
+      "mae_gradual_hours": 0.0114337871,
+      "share_hours_after_drop": 0.1692465753
+    }
+  ],
+  "drop_detection": [
+    {
+      "index": 0,
+      "measure_every_days": 30,
+      "intervals_with_drop": 15,
+      "flagged": 15,
+      "correct_flags": 15,
+      "false_flags": 0,
+      "missed": 0
+    },
+    {
+      "index": 1,
+      "measure_every_days": 90,
+      "intervals_with_drop": 14,
+      "flagged": 14,
+      "correct_flags": 14,
+      "false_flags": 0,
+      "missed": 0
+    },
+    {
+      "index": 2,
+      "measure_every_days": 180,
+      "intervals_with_drop": 11,
+      "flagged": 11,
+      "correct_flags": 11,
+      "false_flags": 0,
+      "missed": 0
+    }
+  ],
+  "charging_what_if": [
+    {
+      "vehicle": 0,
+      "actual_charger": "home (240 V)",
+      "soh_loss_per_year_home": 2.5557193181,
+      "soh_loss_per_year_fast": 2.7552880933,
+      "years_to_80_home": 7.8255854853,
+      "years_to_80_fast": 7.2587690735
+    },
+    {
+      "vehicle": 1,
+      "actual_charger": "fast (400 V)",
+      "soh_loss_per_year_home": 2.6099135487,
+      "soh_loss_per_year_fast": 2.7389598948,
+      "years_to_80_home": 7.6630890744,
+      "years_to_80_fast": 7.3020419312
+    },
+    {
+      "vehicle": 2,
+      "actual_charger": "home (240 V)",
+      "soh_loss_per_year_home": 1.9824946582,
+      "soh_loss_per_year_fast": 2.1452618559,
+      "years_to_80_home": 10.0882995661,
+      "years_to_80_fast": 9.3228712126
+    },
+    {
+      "vehicle": 3,
+      "actual_charger": "fast (400 V)",
+      "soh_loss_per_year_home": 3.1315243106,
+      "soh_loss_per_year_fast": 3.2155018944,
+      "years_to_80_home": 6.3866660503,
+      "years_to_80_fast": 6.2198688283
+    }
+  ]
+}
